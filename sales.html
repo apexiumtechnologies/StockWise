@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales – StockWise</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Tailwind css script -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="theme.js"></script>
+</head>
+<body class="bg-page text-ink font-sans lg:flex min-h-screen" data-page="sales">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-white focus:px-4 focus:py-3 focus:rounded-xl focus:shadow">Skip to main content</a>
+
+<aside class="bg-white border-b lg:border-b-0 lg:border-r border-line lg:w-56 lg:shrink-0 p-3 lg:p-4">
+  <p class="hidden lg:block text-xs tracking-widest text-mute px-3 py-4">WORKSPACE</p>
+  <nav aria-label="App" class="flex lg:flex-col gap-1 overflow-x-auto">
+    <a class="navlink" href="dashboard.html">Dashboard</a>
+    <a class="navlink" href="products.html">Product</a>
+    <a class="navlink navlink-on" href="sales.html" aria-current="page">Sales page</a>
+  </nav>
+</aside>
+
+<div class="flex-1 min-w-0">
+  <header class="bg-white border-b border-line px-6 lg:px-8 h-[76px] flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3 font-extrabold text-xl">
+      <span class="grid place-items-center w-9 h-9 rounded-xl bg-brand text-white text-base" aria-hidden="true">S</span>StockWise
+    </a>
+    <p class="text-sm text-mute">Viewing <strong class="text-ink">My Shop</strong></p>
+  </header>
+
+  <main id="main" tabindex="-1" class="focus:outline-none px-6 lg:px-8 py-10 max-w-[1100px]">
+    <p class="text-xs tracking-widest font-bold text-brand">SALES</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Record a sale</h1>
+    <p class="text-mute mt-2">Log each sale and your stock updates automatically.</p>
+
+    <!-- Today's totals -->
+    <div class="grid grid-cols-2 xl:grid-cols-4 gap-4 mt-8">
+      <div class="card p-5"><p class="text-sm text-mute">Sales today</p><p id="st-sales" class="text-3xl font-extrabold mt-2">$1,284</p></div>
+      <div class="card p-5"><p class="text-sm text-mute">Orders</p><p id="st-orders" class="text-3xl font-extrabold mt-2">18</p></div>
+      <div class="card p-5"><p class="text-sm text-mute">Items sold</p><p id="st-items" class="text-3xl font-extrabold mt-2">32</p></div>
+      <div class="card p-5"><p class="text-sm text-mute">Average order</p><p id="st-avg" class="text-3xl font-extrabold mt-2">$71</p></div>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-4 mt-6 items-start">
+      <!-- New sale form -->
+      <section class="card p-6 lg:col-span-2" aria-labelledby="new">
+        <h2 id="new" class="font-bold text-lg">New sale</h2>
+        <form id="sale-form" class="mt-5 grid gap-4" action="#">
+          <div><label for="p" class="block text-sm font-semibold mb-1.5">Product</label><select id="p" class="field"></select></div>
+          <div class="grid grid-cols-2 gap-4">
+            <div><label for="n" class="block text-sm font-semibold mb-1.5">Quantity</label><input id="n" type="number" min="1" step="1" value="1" required class="field"></div>
+            <div><label for="t" class="block text-sm font-semibold mb-1.5">Total</label><input id="t" type="text" readonly class="field bg-page"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Record sale</button>
+          <p id="sale-msg" role="status" class="min-h-6 text-sm font-semibold"></p>
+        </form>
+      </section>
+
+      <!-- Sales history -->
+      <section class="card lg:col-span-3 overflow-hidden">
+        <div class="flex justify-between items-start p-6 border-b border-line"><div><h2 class="font-bold text-lg">Sales history</h2><p class="text-xs text-mute">Latest transactions</p></div><span class="badge">Today</span></div>
+        <div class="overflow-x-auto">
+          <table class="w-full"><caption class="sr-only">Sales history</caption>
+            <thead><tr><th scope="col" class="th">ORDER</th><th scope="col" class="th">PRODUCT</th><th scope="col" class="th">QTY</th><th scope="col" class="th">TIME</th><th scope="col" class="th">AMOUNT</th></tr></thead>
+            <tbody id="hist-body" class="divide-y divide-line"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <p class="text-center text-xs text-mute mt-10">Saved in this browser</p>
+  </main>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>

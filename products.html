@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products – StockWise</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Tailwind css script -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="theme.js"></script>
+</head>
+<body class="bg-page text-ink font-sans lg:flex min-h-screen" data-page="products">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-white focus:px-4 focus:py-3 focus:rounded-xl focus:shadow">Skip to main content</a>
+
+<aside class="bg-white border-b lg:border-b-0 lg:border-r border-line lg:w-56 lg:shrink-0 p-3 lg:p-4">
+  <p class="hidden lg:block text-xs tracking-widest text-mute px-3 py-4">WORKSPACE</p>
+  <nav aria-label="App" class="flex lg:flex-col gap-1 overflow-x-auto">
+    <a class="navlink" href="dashboard.html">Dashboard</a>
+    <a class="navlink navlink-on" href="products.html" aria-current="page">Product</a>
+    <a class="navlink" href="sales.html">Sales page</a>
+  </nav>
+</aside>
+
+<div class="flex-1 min-w-0">
+  <header class="bg-white border-b border-line px-6 lg:px-8 h-[76px] flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3 font-extrabold text-xl">
+      <span class="grid place-items-center w-9 h-9 rounded-xl bg-brand text-white text-base" aria-hidden="true">S</span>StockWise
+    </a>
+    <p class="text-sm text-mute">Viewing <strong class="text-ink">My Shop</strong></p>
+  </header>
+
+  <main id="main" tabindex="-1" class="focus:outline-none px-6 lg:px-8 py-10 max-w-[1100px]">
+    <div class="flex flex-wrap justify-between items-end gap-4">
+      <div>
+        <p class="text-xs tracking-widest font-bold text-brand">INVENTORY</p>
+        <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Products</h1>
+        <p id="subtitle" class="text-mute mt-2"></p>
+      </div>
+      <button type="button" id="open-add" class="btn btn-primary">Add product</button>
+    </div>
+
+    <!-- Search and filters -->
+    <div class="flex flex-wrap gap-3 mt-8">
+      <div class="flex-1 min-w-[220px]">
+        <label for="q" class="sr-only">Search products</label>
+        <input id="q" type="search" placeholder="Search by name or SKU" class="field">
+      </div>
+      <label class="sr-only" for="cat">Category</label>
+      <select id="cat" class="field !w-auto"><option>All categories</option><option>Home</option><option>Stationery</option><option>Packaging</option></select>
+      <label class="sr-only" for="st">Stock status</label>
+      <select id="st" class="field !w-auto"><option>All stock</option><option>Low stock</option><option>In stock</option></select>
+    </div>
+
+    <p id="count" role="status" class="text-sm text-mute mt-4"></p>
+    <!-- Product table -->
+    <section class="card overflow-hidden mt-2" aria-label="Product list">
+      <div class="overflow-x-auto">
+        <table class="w-full"><caption class="sr-only">Product list</caption>
+          <thead><tr><th scope="col" class="th">PRODUCT</th><th scope="col" class="th">SKU</th><th scope="col" class="th">CATEGORY</th><th scope="col" class="th">PRICE</th><th scope="col" class="th">IN STOCK</th><th scope="col" class="th">MIN.</th><th scope="col" class="th">STATUS</th></tr></thead>
+          <tbody id="rows" class="divide-y divide-line"></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="text-center text-xs text-mute mt-10">Saved in this browser</p>
+    <!-- Add product dialog: native <dialog> traps focus and closes with Esc -->
+    <dialog id="add-dialog" aria-labelledby="add-title" class="card m-auto w-[min(92vw,460px)] p-6 text-ink backdrop:bg-ink/50">
+      <h2 id="add-title" class="text-xl font-extrabold">Add product</h2>
+      <form id="add-form" class="mt-5 grid gap-4">
+        <div><label for="f-name" class="block text-sm font-semibold mb-1.5">Name</label><input id="f-name" name="name" required autocomplete="off" class="field"></div>
+        <div><label for="f-cat" class="block text-sm font-semibold mb-1.5">Category</label><input id="f-cat" name="category" list="cats" required autocomplete="off" class="field"><datalist id="cats"></datalist></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div><label for="f-price" class="block text-sm font-semibold mb-1.5">Price ($)</label><input id="f-price" name="price" type="number" min="0" step="0.01" required class="field"></div>
+          <div><label for="f-qty" class="block text-sm font-semibold mb-1.5">Quantity</label><input id="f-qty" name="qty" type="number" min="0" step="1" required class="field"></div>
+        </div>
+        <div><label for="f-min" class="block text-sm font-semibold mb-1.5">Reorder level</label><input id="f-min" name="min" type="number" min="0" step="1" required aria-describedby="min-hint" class="field"><p id="min-hint" class="text-xs text-mute mt-1">You get a low-stock alert when quantity falls to this number.</p></div>
+        <p id="add-error" role="alert" class="text-sm font-semibold text-warn min-h-5"></p>
+        <div class="flex justify-end gap-3"><button type="button" id="cancel-add" class="btn btn-ghost">Cancel</button><button type="submit" class="btn btn-primary">Save product</button></div>
+      </form>
+    </dialog>
+  </main>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>

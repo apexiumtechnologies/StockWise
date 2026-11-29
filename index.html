@@ -1,202 +1,137 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>StockWise – Inventory &amp; sales tracker for small shops</title>
-  <meta name="description" content="StockWise helps small shops track inventory and sales, with low-stock alerts and a weekly summary.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockWise – Inventory &amp; sales tracker for small shops</title>
+<meta name="description" content="StockWise helps small shops track inventory and sales, with low-stock alerts and a weekly summary.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Tailwind css script -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="theme.js"></script>
 </head>
-<body>
+<body class="bg-white text-ink font-sans">
 
-  <!-- 1. NAV BAR -->
-  <header class="site-header">
-    <nav class="nav container" aria-label="Main">
-      <a class="logo" href="#top">StockWise</a>
-      <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#how-it-works">How it works</a></li>
-        <li><a href="#who-its-for">Who it's for</a></li>
-      </ul>
-      <a class="btn btn-primary" href="#get-started">Get started free</a>
-    </nav>
-  </header>
+<!-- 1. Nav -->
+<header class="sticky top-0 z-10 bg-white/95 border-b border-line">
+  <nav aria-label="Main" class="max-w-[1140px] mx-auto px-6 min-h-[72px] flex flex-wrap items-center justify-between gap-x-4">
+    <a href="#top" class="flex items-center gap-3 font-extrabold text-xl min-h-11">
+      <span class="grid place-items-center w-9 h-9 rounded-xl bg-brand text-white text-base" aria-hidden="true">S</span>StockWise
+    </a>
+    <ul class="order-3 md:order-none w-full md:w-auto flex justify-between md:gap-2 pb-2 md:pb-0">
+      <li><a class="navlink" href="#features">Features</a></li>
+      <li><a class="navlink" href="#how-it-works">How it works</a></li>
+      <li><a class="navlink" href="#who-its-for">Who it's for</a></li>
+    </ul>
+    <a href="dashboard.html" class="btn btn-primary">Get started free</a>
+  </nav>
+</header>
 
-  <main id="top">
-
-    <!-- 2. HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <p class="label">Inventory &amp; sales tracker for small shops</p>
-          <h1>Know what's on your shelves. Before it runs out.</h1>
-          <p class="lead">StockWise keeps a live count of every product in your shop, updates it with each sale, and warns you before anything sells out.</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="#get-started">Get started free</a>
-            <a class="btn btn-secondary" href="#how-it-works">See how it works</a>
-          </div>
-        </div>
-
-        <!-- Dashboard preview built from plain HTML boxes -->
-        <div class="dashboard" role="img" aria-label="Preview of the StockWise dashboard showing three stats, a weekly sales chart and two low-stock alerts">
-          <div class="stat-row" aria-hidden="true">
-            <div class="stat"><span class="stat-num">248</span><span class="stat-name">Products</span></div>
-            <div class="stat"><span class="stat-num">86</span><span class="stat-name">Sales this week</span></div>
-            <div class="stat"><span class="stat-num">5</span><span class="stat-name">Low stock</span></div>
-          </div>
-          <div class="chart" aria-hidden="true">
-            <p class="chart-title">Sales this week</p>
-            <div class="bars">
-              <span style="height:45%"></span>
-              <span style="height:70%"></span>
-              <span style="height:55%"></span>
-              <span style="height:85%"></span>
-              <span style="height:65%"></span>
-              <span style="height:100%"></span>
-              <span style="height:50%"></span>
-            </div>
-          </div>
-          <div class="alerts" aria-hidden="true">
-            <div class="alert"><span>Rice 5 kg</span><strong>3 left</strong></div>
-            <div class="alert"><span>Paracetamol 500 mg</span><strong>6 left</strong></div>
-          </div>
-        </div>
+<main id="top">
+<!-- 2. Hero -->
+<section class="bg-page">
+  <div class="max-w-[1140px] mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <p class="inline-block bg-brand-tint text-brand text-sm font-semibold rounded-full px-4 py-1.5">Inventory &amp; sales tracker for small shops</p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold leading-[1.1] mt-5">Know what's on your shelves. Before it runs out.</h1>
+      <p class="text-lg text-mute mt-5 max-w-lg">StockWise keeps a live count of every product, updates it with each sale, and warns you before anything sells out.</p>
+      <div class="flex flex-wrap gap-3 mt-8">
+        <a href="dashboard.html" class="btn btn-primary w-full sm:w-auto">Get started free</a>
+        <a href="#how-it-works" class="btn btn-ghost w-full sm:w-auto">See how it works</a>
       </div>
-    </section>
-
-    <!-- 3. THE PROBLEM -->
-    <section class="section section-grey" id="problem">
-      <div class="container">
-        <h2>Running a shop shouldn't mean guessing</h2>
-        <div class="cards cards-3">
-          <article class="card">
-            <h3>Items run out without warning</h3>
-            <p>You find out a bestseller is gone when a customer asks for it.</p>
-          </article>
-          <article class="card">
-            <h3>Sales don't match stock</h3>
-            <p>The notebook says one number, the shelf says another, and nobody knows why.</p>
-          </article>
-          <article class="card">
-            <h3>No clear picture of the week</h3>
-            <p>It's hard to see what sold, what didn't, and what to reorder.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. FEATURES -->
-    <section class="section" id="features">
-      <div class="container">
-        <h2>Everything you need, nothing you don't</h2>
-        <div class="cards cards-4">
-          <article class="card">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
-            </div>
-            <h3>Track every product</h3>
-            <p>See the live count for each item, with its price and category.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-            </div>
-            <h3>Record sales fast</h3>
-            <p>Log a sale in a couple of taps and stock updates by itself.</p>
-          </article>
-          <article class="card">
-            <div class="icon icon-warn" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg>
-            </div>
-            <h3>Low-stock alerts</h3>
-            <p>Get a warning when an item drops below the level you set.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-            </div>
-            <h3>Weekly AI summary</h3>
-            <p>Every week, a short plain-language report on what sold and what to reorder.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. HOW IT WORKS -->
-    <section class="section section-grey" id="how-it-works">
-      <div class="container">
-        <h2>How it works</h2>
-        <ol class="steps">
-          <li class="card step">
-            <span class="step-num" aria-hidden="true">1</span>
-            <h3>Add your products</h3>
-            <p>Enter your items and how many you have on the shelf today.</p>
-          </li>
-          <li class="card step">
-            <span class="step-num" aria-hidden="true">2</span>
-            <h3>Record each sale</h3>
-            <p>Tap the item you sold. StockWise subtracts it from your count.</p>
-          </li>
-          <li class="card step">
-            <span class="step-num" aria-hidden="true">3</span>
-            <h3>Check your dashboard</h3>
-            <p>See stock levels, weekly sales and alerts in one place.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 6. WHO IT'S FOR -->
-    <section class="section" id="who-its-for">
-      <div class="container">
-        <h2>Built for shops like yours</h2>
-        <div class="cards cards-3">
-          <article class="card">
-            <h3>Grocery stores</h3>
-            <p>Keep fast-moving staples stocked and spot slow sellers early.</p>
-          </article>
-          <article class="card">
-            <h3>Pharmacies</h3>
-            <p>Know when essential medicines are running low before patients ask.</p>
-          </article>
-          <article class="card">
-            <h3>Boutiques</h3>
-            <p>Track sizes and styles so popular pieces never disappear unnoticed.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. CALL TO ACTION -->
-    <section class="section cta-section" id="get-started">
-      <div class="container">
-        <div class="cta-box">
-          <h2>Stop guessing. Start tracking.</h2>
-          <p>Set up your shop in minutes and see your stock clearly today.</p>
-          <a class="btn btn-primary" href="#top">Get started free</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- 8. FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="logo" href="#top">StockWise</a>
-      <nav aria-label="Footer">
-        <ul class="footer-links">
-          <li><a href="#features">Features</a></li>
-          <li><a href="#how-it-works">How it works</a></li>
-          <li><a href="#who-its-for">Who it's for</a></li>
-        </ul>
-      </nav>
-      <p class="copyright">© 2026 [Your name]</p>
     </div>
-  </footer>
+    <div class="card p-5 grid gap-3 shadow-sm" role="img" aria-label="Preview of the StockWise dashboard with three stats, a sales chart and two low-stock alerts">
+      <div class="grid grid-cols-3 gap-3" aria-hidden="true">
+        <div class="rounded-xl border border-line p-3"><p class="text-2xl font-extrabold">248</p><p class="text-xs text-mute">Products</p></div>
+        <div class="rounded-xl border border-line p-3"><p class="text-2xl font-extrabold">$1,284</p><p class="text-xs text-mute">Sales today</p></div>
+        <div class="rounded-xl border border-line p-3"><p class="text-2xl font-extrabold">6</p><p class="text-xs text-mute">Low stock</p></div>
+      </div>
+      <div class="rounded-xl border border-line p-4" aria-hidden="true">
+        <p class="text-sm font-bold mb-3">Sales trend</p>
+        <div class="flex items-end gap-2 h-24">
+          <span class="flex-1 bg-brand rounded-t h-[45%]"></span><span class="flex-1 bg-brand rounded-t h-[70%]"></span><span class="flex-1 bg-brand rounded-t h-[55%]"></span><span class="flex-1 bg-brand rounded-t h-[85%]"></span><span class="flex-1 bg-brand rounded-t h-[65%]"></span><span class="flex-1 bg-brand rounded-t h-full"></span><span class="flex-1 bg-brand rounded-t h-[50%]"></span>
+        </div>
+      </div>
+      <div class="grid gap-2" aria-hidden="true">
+        <div class="flex justify-between rounded-xl bg-warntint px-4 py-3 text-sm"><span class="font-semibold">Ceramic Coffee Mug</span><strong class="text-warn">3 left</strong></div>
+        <div class="flex justify-between rounded-xl bg-warntint px-4 py-3 text-sm"><span class="font-semibold">Linen Notebook</span><strong class="text-warn">5 left</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- 3. Problem -->
+<section class="py-24" id="problem">
+  <div class="max-w-[1140px] mx-auto px-6">
+    <h2 class="text-3xl md:text-4xl font-extrabold mb-10">Running a shop shouldn't mean guessing</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="card p-7 bg-page border-transparent"><h3 class="text-xl font-bold mb-2">Items run out without warning</h3><p class="text-mute">You find out a bestseller is gone when a customer asks for it.</p></article>
+      <article class="card p-7 bg-page border-transparent"><h3 class="text-xl font-bold mb-2">Sales don't match stock</h3><p class="text-mute">The notebook says one number, the shelf says another.</p></article>
+      <article class="card p-7 bg-page border-transparent"><h3 class="text-xl font-bold mb-2">No clear picture of the week</h3><p class="text-mute">It's hard to see what sold, what didn't, and what to reorder.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Features -->
+<section class="py-24 bg-page" id="features">
+  <div class="max-w-[1140px] mx-auto px-6">
+    <h2 class="text-3xl md:text-4xl font-extrabold mb-10">Everything you need, nothing you don't</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article class="card p-7"><span class="w-11 h-11 rounded-xl bg-brand-tint text-brand grid place-items-center text-lg mb-5" aria-hidden="true">▣</span><h3 class="text-lg font-bold mb-2">Track every product</h3><p class="text-mute text-sm">See the live count for each item, with its price and category.</p></article>
+      <article class="card p-7"><span class="w-11 h-11 rounded-xl bg-brand-tint text-brand grid place-items-center text-lg mb-5" aria-hidden="true">↗</span><h3 class="text-lg font-bold mb-2">Record sales fast</h3><p class="text-mute text-sm">Log a sale in a couple of taps and stock updates by itself.</p></article>
+      <article class="card p-7"><span class="w-11 h-11 rounded-xl bg-warntint text-warn grid place-items-center text-lg font-bold mb-5" aria-hidden="true">!</span><h3 class="text-lg font-bold mb-2">Low-stock alerts</h3><p class="text-mute text-sm">Get a warning when an item drops below the level you set.</p></article>
+      <article class="card p-7"><span class="w-11 h-11 rounded-xl bg-brand-tint text-brand grid place-items-center text-lg mb-5" aria-hidden="true">✦</span><h3 class="text-lg font-bold mb-2">Weekly AI summary</h3><p class="text-mute text-sm">A short plain-language report on what sold and what to reorder.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. How it works -->
+<section class="py-24" id="how-it-works">
+  <div class="max-w-[1140px] mx-auto px-6">
+    <h2 class="text-3xl md:text-4xl font-extrabold mb-10">How it works</h2>
+    <ol class="grid md:grid-cols-3 gap-6">
+      <li class="card p-7"><span class="grid place-items-center w-11 h-11 rounded-full bg-brand text-white font-extrabold mb-5" aria-hidden="true">1</span><h3 class="text-xl font-bold mb-2">Add your products</h3><p class="text-mute">Enter your items and how many are on the shelf today.</p></li>
+      <li class="card p-7"><span class="grid place-items-center w-11 h-11 rounded-full bg-brand text-white font-extrabold mb-5" aria-hidden="true">2</span><h3 class="text-xl font-bold mb-2">Record each sale</h3><p class="text-mute">Tap the item you sold. StockWise subtracts it from your count.</p></li>
+      <li class="card p-7"><span class="grid place-items-center w-11 h-11 rounded-full bg-brand text-white font-extrabold mb-5" aria-hidden="true">3</span><h3 class="text-xl font-bold mb-2">Check your dashboard</h3><p class="text-mute">See stock levels, weekly sales and alerts in one place.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6. Who it's for -->
+<section class="py-24 bg-page" id="who-its-for">
+  <div class="max-w-[1140px] mx-auto px-6">
+    <h2 class="text-3xl md:text-4xl font-extrabold mb-10">Built for shops like yours</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="card p-7"><h3 class="text-xl font-bold mb-2">Grocery stores</h3><p class="text-mute">Keep fast-moving staples stocked and spot slow sellers early.</p></article>
+      <article class="card p-7"><h3 class="text-xl font-bold mb-2">Pharmacies</h3><p class="text-mute">Know when essential medicines run low before patients ask.</p></article>
+      <article class="card p-7"><h3 class="text-xl font-bold mb-2">Boutiques</h3><p class="text-mute">Track sizes and styles so popular pieces never vanish unnoticed.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CTA -->
+<section class="py-24" id="get-started">
+  <div class="max-w-[1140px] mx-auto px-6">
+    <div class="bg-ink text-white rounded-[28px] px-6 py-16 md:py-20 text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Stop guessing. Start tracking.</h2>
+      <p class="text-white/75 mt-3 mb-8">Set up your shop in minutes and see your stock clearly today.</p>
+      <a href="dashboard.html" class="btn bg-white text-brand hover:bg-brand-tint">Get started free</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 8. Footer -->
+<footer class="bg-page">
+  <div class="max-w-[1140px] mx-auto px-6 py-10 flex flex-wrap items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-3 font-extrabold text-xl min-h-11"><span class="grid place-items-center w-9 h-9 rounded-xl bg-brand text-white text-base" aria-hidden="true">S</span>StockWise</a>
+    <nav aria-label="Footer"><ul class="flex flex-wrap">
+      <li><a class="navlink" href="#features">Features</a></li>
+      <li><a class="navlink" href="#how-it-works">How it works</a></li>
+      <li><a class="navlink" href="#who-its-for">Who it's for</a></li>
+    </ul></nav>
+    <p class="text-sm text-mute">© 2026 [Your name]</p>
+  </div>
+</footer>
 </body>
 </html>
